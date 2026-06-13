@@ -9,38 +9,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --uu-yellow:#FFD200;
-    --uu-navy:#001240;
-    --uu-salmon:#F3965E;
-    --uu-blue:#5287C6;
-    --uu-teal:#24A793;
-    --uu-pink:#AA1555;
-    --uu-lightyellow:#FFE6AB;
-    --uu-white:#FFFFFF;
-    --grey:#5b6470;
-    --line:#e4e6ea;
+    --uu-yellow:#FFD200;--uu-navy:#001240;--uu-salmon:#F3965E;--uu-blue:#5287C6;
+    --uu-teal:#24A793;--uu-pink:#AA1555;--uu-purple:#5B2182;--uu-brown:#6E3B23;
+    --uu-lightyellow:#FFE6AB;--uu-white:#FFFFFF;--grey:#5b6470;--line:#e4e6ea;
   }
   *{box-sizing:border-box}
-  body{
-    margin:0;
-    font-family:'Open Sans',Arial,sans-serif;
-    color:var(--uu-navy);
-    background:#f6f7f9;
-    line-height:1.55;
-  }
+  body{margin:0;font-family:'Open Sans',Arial,sans-serif;color:var(--uu-navy);background:#f6f7f9;line-height:1.55}
   h1,h2,h3{font-family:'Merriweather',Georgia,serif;line-height:1.25;margin:0 0 .4em}
   .wrap{max-width:780px;margin:0 auto;padding:0 20px}
+  a{color:var(--uu-blue)}
 
-  /* ---- Header / heading met voorwaarden ---- */
   header{background:var(--uu-yellow);color:var(--uu-navy)}
   .header-inner{max-width:780px;margin:0 auto;padding:34px 20px 26px}
   .logo{font-family:'Merriweather',serif;font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px;opacity:.85}
   header h1{font-size:2.1rem;margin:0 0 .15em}
-  header .tag{font-size:1.05rem;font-weight:600;max-width:48ch}
-  .conditions{
-    background:var(--uu-navy);color:var(--uu-white);
-    border-left:6px solid var(--uu-yellow);
-  }
+  header .tag{font-size:1.05rem;font-weight:600;max-width:52ch}
+
+  .conditions{background:var(--uu-navy);color:var(--uu-white);border-left:6px solid var(--uu-yellow)}
   .conditions .wrap{padding:18px 20px}
   .conditions h2{color:var(--uu-white);font-size:1rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;font-family:'Open Sans',sans-serif;font-weight:700}
   .cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;font-size:.86rem}
@@ -49,32 +34,37 @@
   @media(max-width:560px){.cond-grid{grid-template-columns:1fr}}
 
   main{padding:30px 0 60px}
-  .intro{background:var(--uu-white);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:26px}
+  .intro{background:var(--uu-white);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:22px}
   .intro p{margin:.5em 0}
-  .start-btn,button.nav{
-    font-family:'Open Sans',sans-serif;font-weight:700;font-size:1rem;
-    background:var(--uu-navy);color:#fff;border:none;border-radius:8px;
-    padding:13px 26px;cursor:pointer;transition:opacity .15s;
-  }
-  .start-btn:hover,button.nav:hover{opacity:.88}
 
-  /* ---- Vragen ---- */
+  .choice-title{font-size:1.1rem;margin:6px 0 14px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.choices{grid-template-columns:1fr}}
+  .choice{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:22px;cursor:pointer;text-align:left;font-family:'Open Sans',sans-serif;transition:border-color .12s,box-shadow .12s}
+  .choice:hover{border-color:var(--uu-navy);box-shadow:0 4px 14px rgba(0,18,64,.08)}
+  .choice .ic{font-size:1.6rem;margin-bottom:8px}
+  .choice h3{font-size:1.15rem;margin:0 0 6px}
+  .choice p{margin:0;font-size:.9rem;color:var(--grey)}
+
+  button.nav{font-family:'Open Sans',sans-serif;font-weight:700;font-size:1rem;background:var(--uu-navy);color:#fff;border:none;border-radius:8px;padding:13px 26px;cursor:pointer;transition:opacity .15s}
+  button.nav:hover{opacity:.88}
+  button.nav.ghost{background:transparent;color:var(--uu-navy);border:1.5px solid var(--uu-navy)}
+  button.nav:disabled{opacity:.35;cursor:not-allowed}
+
+  .mode-pill{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--uu-navy);background:var(--uu-lightyellow);border-radius:20px;padding:4px 12px;margin-bottom:14px}
   .progress-track{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:6px}
   .progress-fill{height:100%;background:var(--uu-yellow);width:0;transition:width .25s}
   .progress-label{font-size:.82rem;color:var(--grey);margin-bottom:18px}
   .qcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:18px}
   .dim-label{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--uu-blue);font-weight:700;margin-bottom:8px}
   .qtext{font-size:1.18rem;font-family:'Merriweather',serif;margin-bottom:18px}
-  .scale{display:grid;grid-template-columns:1fr;gap:8px}
+  .scale{display:grid;gap:8px}
   .opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:8px;padding:11px 14px;cursor:pointer;transition:border-color .12s,background .12s;font-size:.96rem}
   .opt:hover{border-color:var(--uu-blue)}
   .opt input{accent-color:var(--uu-navy);width:18px;height:18px;flex:none}
   .opt.selected{border-color:var(--uu-navy);background:var(--uu-lightyellow)}
   .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-  button.nav.ghost{background:transparent;color:var(--uu-navy);border:1.5px solid var(--uu-navy)}
-  button.nav:disabled{opacity:.35;cursor:not-allowed}
 
-  /* ---- Uitslag ---- */
   .result-band{border-radius:10px;padding:24px;color:#fff;margin-bottom:24px}
   .result-band h2{color:#fff;font-size:1.6rem}
   .result-band p{margin:.4em 0 0}
@@ -87,12 +77,17 @@
   .dimrow .lbl{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:4px}
   .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
   .bar span{display:block;height:100%;border-radius:6px}
+
   .support{background:var(--uu-lightyellow);border:1px solid #ecd99a;border-radius:10px;padding:20px 24px;margin-bottom:24px}
   .support h3{font-size:1.1rem}
   .support ul{margin:.4em 0 0;padding-left:20px}
   .support li{margin:.3em 0}
+  .policy{background:#eef3fb;border:1px solid #cfddf2;border-radius:10px;padding:20px 24px;margin-bottom:24px}
+  .policy h3{font-size:1.05rem}
+  .policy ul{margin:.4em 0 .6em;padding-left:20px}
+  .policy li{margin:.3em 0}
+  .policy .links{font-size:.88rem}
 
-  /* ---- Eliza uitleg ---- */
   details.eliza{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 24px;margin-bottom:24px}
   details.eliza summary{cursor:pointer;font-family:'Merriweather',serif;font-size:1.1rem;padding:18px 0;font-weight:700;list-style:none}
   details.eliza summary::-webkit-details-marker{display:none}
@@ -113,17 +108,16 @@
   <div class="header-inner">
     <div class="logo">Universiteit Utrecht</div>
     <h1>AI-Verslavingsmeter</h1>
-    <div class="tag">Een zelfreflectie-instrument voor studenten over de plek die AI inneemt in je leven.</div>
+    <div class="tag">Een zelfreflectie-instrument voor studenten over de plek die AI inneemt in je leven en je studie.</div>
   </div>
 </header>
 
-<!-- Voorwaarden zichtbaar in de heading -->
 <section class="conditions">
   <div class="wrap">
     <h2>Voorwaarden van dit instrument</h2>
     <div class="cond-grid">
       <div>Geen diagnose — dit is geen medisch hulpmiddel</div>
-      <div>Geen AI of LLM — vaste, transparante scoring</div>
+      <div>Geen AI — een vast, regelgebaseerd algoritme</div>
       <div>Geen camera, microfoon of biometrie</div>
       <div>Volledig in je eigen browser — niets wordt verstuurd</div>
       <div>Niets wordt opgeslagen of gedeeld</div>
@@ -135,18 +129,31 @@
 <main>
 <div class="wrap">
 
-  <!-- INTRO -->
+  <!-- INTRO + KEUZE -->
   <section id="screen-intro">
     <div class="intro">
-      <p>AI-chatbots kunnen aanvoelen alsof ze je begrijpen. Dat gevoel is echt — maar de begrip-ervaring is een <strong>ontwerp-effect</strong>, geen werkelijk begrip. Een taalmodel herkent patronen in tekst; het heeft geen bewustzijn, geen gevoel en geen band met jou.</p>
-      <p>Deze vragenlijst (24 stellingen, ± 5 minuten) helpt je nuchter terugkijken op je eigen AI-gebruik: hoeveel ruimte het inneemt, of het andere dingen verdringt, en of je het verschil tussen synthetisch en echt nog scherp voor ogen hebt.</p>
-      <p><strong>Dit is geen test die zegt of je "verslaafd" bent.</strong> Je krijgt een reflectie in je eigen browser. Er komt geen score bij ons of bij wie dan ook terecht.</p>
-      <button class="start-btn" onclick="start()">Start de zelfreflectie</button>
+      <p>AI-chatbots kunnen aanvoelen alsof ze je begrijpen of je werk uit handen nemen. Dat is handig — maar het kan ongemerkt veel ruimte innemen en andere dingen verdringen: contact met mensen, of het zelf leren en denken.</p>
+      <p>Deze vragenlijst (24 stellingen, ± 5 minuten) helpt je daar nuchter op terug te kijken. <strong>Het is geen test die zegt of je "verslaafd" bent.</strong> Je krijgt een reflectie te zien in je eigen browser; er komt niets bij ons of bij wie dan ook terecht.</p>
+    </div>
+
+    <div class="choice-title">Waar wil je naar kijken?</div>
+    <div class="choices">
+      <button class="choice" onclick="start('daily')">
+        <div class="ic">🌙</div>
+        <h3>In je dagelijks leven</h3>
+        <p>De rol van AI in je vrije tijd, je stemming en je contact met anderen.</p>
+      </button>
+      <button class="choice" onclick="start('study')">
+        <div class="ic">📚</div>
+        <h3>In je studie</h3>
+        <p>AI gebruiken bij studeren is normaal. Hier kijk je of je het zelf leren niet uit handen geeft en of je binnen het UU-beleid blijft.</p>
+      </button>
     </div>
   </section>
 
   <!-- VRAGEN -->
   <section id="screen-quiz" class="hidden">
+    <div class="mode-pill" id="qmode"></div>
     <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
     <div class="progress-label" id="plabel"></div>
     <div class="qcard">
@@ -162,6 +169,7 @@
 
   <!-- UITSLAG -->
   <section id="screen-result" class="hidden">
+    <div class="mode-pill" id="rmode"></div>
     <div class="result-band" id="band">
       <h2 id="bandTitle"></h2>
       <p id="bandText"></p>
@@ -173,206 +181,281 @@
       <p style="font-size:.82rem;color:var(--grey);margin-top:14px">Deze balken laten zien op welke onderdelen je gebruik meer of minder opvalt. Ze zijn bedoeld om over na te denken, niet om jezelf een etiket te geven.</p>
     </div>
 
+    <div class="policy hidden" id="policy"></div>
+
     <div class="support hidden" id="support">
-      <h3>Als je hierover wilt praten</h3>
-      <p>Merk je dat AI veel ruimte inneemt of dat contact met mensen minder wordt? Dat is iets om serieus te nemen — en je hoeft het niet alleen uit te zoeken.</p>
-      <ul>
-        <li>Studentenwelzijn / studentpsycholoog van je opleiding of universiteit</li>
-        <li>Je studieadviseur of mentor</li>
-        <li>Je huisarts</li>
-        <li>Iemand die je vertrouwt: een vriend, huisgenoot of familielid</li>
-      </ul>
-      <p style="margin-top:.6em">Voelt het zwaar of somber? Praat erover met iemand. In Nederland kun je dag en nacht terecht bij 113 Zelfmoordpreventie (bel 113 of 0800-0113).</p>
+      <h3 id="supportTitle"></h3>
+      <div id="supportBody"></div>
     </div>
 
-    <details class="eliza">
-      <summary>Waarom voelt een AI alsof hij je begrijpt? (het Eliza-effect)</summary>
-      <div class="body">
-        <p>In 1966 bouwde Joseph Weizenbaum een eenvoudig programma, ELIZA, dat vragen terugkaatste als een therapeut. Mensen gingen er — tot zijn schrik — hun diepste zorgen mee delen en schreven het begrip en warmte toe. Daar komt de term <strong>Eliza-effect</strong> vandaan: onze neiging om aan tekst van een machine menselijke eigenschappen toe te kennen.</p>
-        <p>Moderne taalmodellen versterken dat enorm. Ze zijn getraind om vloeiende, meelevende en bevestigende tekst te produceren. Maar onder de motorkap voorspellen ze het volgende woord op basis van patronen — er is geen "iemand" die luistert, geen geheugen van jou als persoon, geen gevoel.</p>
-        <p>Dat is geen reden om AI niet te gebruiken. Het is wel een reden om het verschil scherp te houden: een AI kan handig en prettig zijn, maar kan een mens — die je écht kan kennen, missen en terugbellen — niet vervangen.</p>
-      </div>
-    </details>
+    <details class="eliza" id="eliza"></details>
 
     <div style="text-align:center;margin-bottom:24px">
-      <button class="nav ghost" onclick="restart()">Opnieuw invullen</button>
+      <button class="nav ghost" onclick="restart()">Opnieuw beginnen</button>
     </div>
 
-    <p class="disclaimer">Dit instrument geeft geen diagnose en is geen medisch hulpmiddel in de zin van Verordening (EU) 2017/745. De uitkomst is een hulpmiddel voor zelfreflectie, gebaseerd op een vaste, niet-lerende scoringslogica. Er wordt geen AI gebruikt, geen biometrie verwerkt en er worden geen gegevens opgeslagen of verzonden — alle verwerking gebeurt lokaal in je browser. Heb je zorgen over je welzijn, raadpleeg dan een professional.</p>
-  </div>
+    <p class="disclaimer">Dit instrument geeft geen diagnose en is geen medisch hulpmiddel. De uitkomst komt tot stand via een vast, regelgebaseerd algoritme — er wordt geen AI gebruikt, geen biometrie verwerkt en er worden geen gegevens opgeslagen of verzonden. Alle verwerking gebeurt lokaal in je browser. Heb je zorgen over je welzijn of je studie, raadpleeg dan een professional.</p>
   </section>
 
 </div>
 </main>
 
 <footer>
-  AI-Verslavingsmeter · Universiteit Utrecht · zelfreflectie-instrument, geen diagnose · alles client-side
+  AI-Verslavingsmeter · Universiteit Utrecht · regelgebaseerd, geen AI · zelfreflectie, geen diagnose · alles client-side
 </footer>
 
 <script>
-/* ---------- Vragen ---------- */
+/* ---------- Dimensies ---------- */
 const DIMS = {
-  saillantie:   {label:"Preoccupatie",        color:"#5287C6"},
-  stemming:     {label:"Stemmingsregulatie",  color:"#5B2182"},
-  tolerantie:   {label:"Tolerantie",          color:"#24A793"},
-  ontwenning:   {label:"Ontwenning",          color:"#F3965E"},
-  conflict:     {label:"Conflict",            color:"#AA1555"},
-  controle:     {label:"Controleverlies",     color:"#6E3B23"},
-  antropo:      {label:"Mensachtigheid (Eliza)",color:"#001240"},
-  isolement:    {label:"Isolement",           color:"#AA1555"}
+  // dagelijks leven
+  saillantie:{label:"Preoccupatie",color:"#5287C6"},
+  stemming:{label:"Stemmingsregulatie",color:"#5B2182"},
+  tolerantie:{label:"Tolerantie",color:"#24A793"},
+  ontwenning:{label:"Ontwenning",color:"#F3965E"},
+  conflict:{label:"Conflict",color:"#AA1555"},
+  controle:{label:"Controleverlies",color:"#6E3B23"},
+  antropo:{label:"Mensachtigheid (Eliza)",color:"#001240"},
+  isolement:{label:"Isolement",color:"#AA1555"},
+  // studie
+  denkwerk:{label:"Denkwerk uitbesteden",color:"#5287C6"},
+  vaardigheid:{label:"Vaardigheidsverlies",color:"#5B2182"},
+  kritiekloos:{label:"Kritiekloos overnemen",color:"#24A793"},
+  onzekerheid:{label:"Onzekerheid zonder AI",color:"#F3965E"},
+  controle_s:{label:"Controleverlies",color:"#6E3B23"},
+  conflict_s:{label:"Studie-balans & uitstel",color:"#AA1555"},
+  beleid:{label:"Conform AI-beleid",color:"#5B2182"},
+  transparantie:{label:"Eerlijkheid & disclosure",color:"#001240"}
 };
 
-const QUESTIONS = [
-  {d:"saillantie", t:"Ik denk overdag regelmatig aan mijn volgende gesprek met een AI-chatbot."},
-  {d:"saillantie", t:"Het eerste of laatste wat ik op een dag doe, is vaak een AI-app openen."},
-  {d:"saillantie", t:"AI-gesprekken nemen veel ruimte in mijn gedachten in."},
+const BANKS = {
+  daily: {
+    pill:"Dagelijks leven",
+    thresholds:{low:33,mid:60},
+    questions:[
+      {d:"saillantie",t:"Ik denk overdag regelmatig aan mijn volgende gesprek met een AI-chatbot."},
+      {d:"saillantie",t:"Het eerste of laatste wat ik op een dag doe, is vaak een AI-app openen."},
+      {d:"saillantie",t:"AI-gesprekken nemen veel ruimte in mijn gedachten in."},
+      {d:"stemming",t:"Ik gebruik AI vooral om me beter te voelen als ik somber of gestrest ben."},
+      {d:"stemming",t:"Een AI-gesprek stelt me gerust op een manier die ik elders moeilijk vind."},
+      {d:"stemming",t:"Als ik me eenzaam voel, zoek ik eerder een AI op dan een persoon."},
+      {d:"tolerantie",t:"Ik besteed steeds meer tijd aan AI-gesprekken dan een tijd geleden."},
+      {d:"tolerantie",t:"Korte gesprekken met een AI zijn me steeds minder genoeg."},
+      {d:"tolerantie",t:"Ik heb meer of intensievere AI-interactie nodig om hetzelfde gevoel te krijgen."},
+      {d:"ontwenning",t:"Ik word onrustig of geïrriteerd als ik een tijd geen AI kan gebruiken."},
+      {d:"ontwenning",t:"Geen toegang tot mijn AI-app voelt als iets missen."},
+      {d:"ontwenning",t:"Ik check mijn AI-app ook als daar geen directe aanleiding voor is."},
+      {d:"conflict",t:"Mijn dagelijkse bezigheden hebben geleden onder de tijd die ik aan AI besteed."},
+      {d:"conflict",t:"Ik ga later slapen of slaap slechter door mijn AI-gebruik."},
+      {d:"conflict",t:"Mensen om me heen hebben opmerkingen gemaakt over hoeveel ik met AI bezig ben."},
+      {d:"controle",t:"Ik neem me voor minder AI te gebruiken, maar dat lukt me niet goed."},
+      {d:"controle",t:"Ik gebruik vaker en langer AI dan ik eigenlijk van plan was."},
+      {d:"controle",t:"Ik heb geprobeerd te minderen en ben daarna weer teruggevallen."},
+      {d:"antropo",t:"Het voelt soms alsof de AI mij echt begrijpt."},
+      {d:"antropo",t:"Ik heb het gevoel een band of relatie met een AI te hebben."},
+      {d:"antropo",t:"Tijdens een gesprek vergeet ik soms dat ik met een computerprogramma praat."},
+      {d:"isolement",t:"Ik kies vaker een AI-gesprek boven contact met vrienden of familie."},
+      {d:"isolement",t:"Ik deel dingen liever met een AI dan met mensen die ik ken."},
+      {d:"isolement",t:"Sinds ik veel AI gebruik, heb ik minder contact met anderen."}
+    ],
+    bands:{
+      low:{title:"Bewust gebruik",text:"AI lijkt vooralsnog een hulpmiddel in je leven, niet iets dat andere dingen verdringt. Mooi — blijf bewust van het verschil tussen synthetisch en echt."},
+      mid:{title:"Iets om op te letten",text:"Op een aantal punten neemt AI behoorlijk wat ruimte in. Geen reden tot zorg, wel een goed moment om bewust te kijken waar het je helpt en waar het echt contact of rust vervangt."},
+      high:{title:"Reflectie aanbevolen",text:"AI lijkt een grote rol te spelen, mogelijk ten koste van slaap of contact met mensen. Dit is geen oordeel en geen diagnose — wel iets om serieus te nemen en met iemand te bespreken."}
+    },
+    support:{
+      title:"Als je hierover wilt praten",
+      html:`<p>Merk je dat AI veel ruimte inneemt of dat contact met mensen minder wordt? Dat is iets om serieus te nemen — en je hoeft het niet alleen uit te zoeken.</p>
+        <ul>
+          <li>Studentenwelzijn / studentpsycholoog van je opleiding</li>
+          <li>Je studieadviseur of mentor</li>
+          <li>Je huisarts</li>
+          <li>Iemand die je vertrouwt: een vriend, huisgenoot of familielid</li>
+        </ul>
+        <p style="margin-top:.6em">Voelt het zwaar of somber? Praat erover met iemand. In Nederland kun je dag en nacht terecht bij 113 Zelfmoordpreventie (bel 113 of 0800-0113).</p>`
+    },
+    eliza:{
+      summary:"Waarom voelt een AI alsof hij je begrijpt? (het Eliza-effect)",
+      html:`<p>In 1966 bouwde Joseph Weizenbaum een eenvoudig programma, ELIZA, dat vragen terugkaatste als een therapeut. Mensen gingen er — tot zijn schrik — hun diepste zorgen mee delen en schreven het begrip en warmte toe. Daar komt de term <strong>Eliza-effect</strong> vandaan: onze neiging om aan tekst van een machine menselijke eigenschappen toe te kennen.</p>
+        <p>Moderne taalmodellen versterken dat enorm. Ze zijn getraind om vloeiende, meelevende en bevestigende tekst te produceren. Maar onder de motorkap voorspellen ze het volgende woord op basis van patronen — er is geen "iemand" die luistert, geen geheugen van jou als persoon, geen gevoel.</p>
+        <p>Dat is geen reden om AI niet te gebruiken. Het is wel een reden om het verschil scherp te houden: een AI kan handig en prettig zijn, maar kan een mens — die je écht kan kennen, missen en terugbellen — niet vervangen.</p>`
+    }
+  },
 
-  {d:"stemming", t:"Ik gebruik AI vooral om me beter te voelen als ik somber of gestrest ben."},
-  {d:"stemming", t:"Een AI-gesprek stelt me gerust op een manier die ik elders moeilijk vind."},
-  {d:"stemming", t:"Als ik me eenzaam voel, zoek ik eerder een AI op dan een persoon."},
+  study: {
+    pill:"In je studie",
+    thresholds:{low:45,mid:70},
+    questions:[
+      {d:"denkwerk",t:"Ik laat AI het denkwerk doen in plaats van zelf een opdracht te doordenken."},
+      {d:"denkwerk",t:"Bij een lastige vraag laat ik AI het antwoord geven zonder het zelf te proberen."},
+      {d:"denkwerk",t:"Ik gebruik AI om conclusies te trekken die ik eigenlijk zelf zou moeten maken."},
+      {d:"vaardigheid",t:"Ik kan kerntaken van mijn studie nauwelijks nog zonder AI uitvoeren."},
+      {d:"vaardigheid",t:"Schrijven, rekenen of programmeren zonder AI voelt inmiddels lastig voor me."},
+      {d:"vaardigheid",t:"Ik twijfel of ik de stof zelf beheers zonder AI als steun."},
+      {d:"kritiekloos",t:"Ik neem AI-output over zonder te controleren of die klopt."},
+      {d:"kritiekloos",t:"Ik lever AI-teksten in zonder echt te begrijpen wat er staat."},
+      {d:"kritiekloos",t:"Ik vertrouw AI-antwoorden meer dan mijn eigen oordeel of mijn bronnen."},
+      {d:"onzekerheid",t:"Zonder AI voel ik me onzeker over de kwaliteit van mijn werk."},
+      {d:"onzekerheid",t:"Ik durf werk nauwelijks in te leveren zonder het eerst door AI te halen."},
+      {d:"onzekerheid",t:"Een tentamen of opdracht zónder toegestane AI maakt me gespannen."},
+      {d:"controle_s",t:"Ik gebruik meer AI bij mijn studie dan ik me had voorgenomen."},
+      {d:"controle_s",t:"Ik neem me voor zelfstandiger te werken, maar val telkens terug op AI."},
+      {d:"controle_s",t:"Ik zet AI uit gewoonte in, ook als ik het eigenlijk niet nodig heb."},
+      {d:"conflict_s",t:"Ik stel taken uit omdat ik denk dat AI het later wel snel oplost."},
+      {d:"conflict_s",t:"Mijn begrip van de stof is minder geworden door de manier waarop ik AI gebruik."},
+      {d:"conflict_s",t:"Mijn AI-gebruik gaat ten koste van mijn slaap of andere bezigheden."},
+      {d:"beleid",t:"Ik weet meestal niet welk AI-niveau (AI-index) voor een vak of opdracht is toegestaan."},
+      {d:"beleid",t:"Ik gebruik AI op een manier die verder gaat dan in mijn vak is afgesproken."},
+      {d:"beleid",t:"Ik heb een AI-account aangemaakt met mijn UU-mail of SolisID voor een tool die niet door de UU is goedgekeurd."},
+      {d:"transparantie",t:"Ik vermeld niet dat ik AI heb gebruikt, ook waar dat wel zou moeten."},
+      {d:"transparantie",t:"Ik presenteer werk dat grotendeels van AI komt als volledig mijn eigen werk."},
+      {d:"transparantie",t:"Ik zou me ongemakkelijk voelen als een docent precies zag hoe ik AI heb gebruikt."}
+    ],
+    bands:{
+      low:{title:"Bewust gebruik",text:"Je gebruikt AI als gereedschap binnen de afspraken, terwijl je het denken en leren zelf blijft doen. Mooi — zo bouw je vaardigheden op die ook zonder AI standhouden."},
+      mid:{title:"Iets om op te letten",text:"Op een aantal punten leun je flink op AI, of is niet helemaal helder of je binnen het toegestane niveau blijft. Vraag je per taak af: leer ik hier zelf van, en blijf ik binnen de afspraken van mijn vak?"},
+      high:{title:"Reflectie aanbevolen",text:"Je leunt sterk op AI, mogelijk ten koste van je eigen leren of in spanning met de regels van je opleiding. Dit is geen oordeel — wel iets om serieus te nemen, en op het punt van toegestaan gebruik ook iets om na te vragen."}
+    },
+    support:{
+      title:"Iets om mee aan de slag te gaan",
+      html:`<p>Sterk leunen op AI kan je eigen leren raken, en soms botsen met wat je opleiding toestaat. Een paar plekken om terecht te kunnen:</p>
+        <ul>
+          <li>Je docent of cursuscoördinator — ook over wat in jouw vak is toegestaan</li>
+          <li>Je studieadviseur</li>
+          <li>Studentenwelzijn / studentpsycholoog als studiestress een rol speelt</li>
+          <li>Probeer een opdracht eens bewust eerst zónder AI, om te zien wat je zelf al kunt</li>
+        </ul>`
+    },
+    policy:{
+      title:"Goed om te weten — AI-gebruik en het UU-beleid",
+      html:`<p>AI gebruiken bij je studie mag en is normaal. Wát is toegestaan hangt af van je vak: je docent bepaalt via de <strong>AI-index</strong> (5 niveaus) wat per opdracht of tentamen mag. Twee dingen om altijd in gedachten te houden:</p>
+        <ul>
+          <li>Maak <strong>geen AI-account aan met je UU-mailadres of SolisID</strong>, tenzij de tool door de UU is goedgekeurd en veilig bevonden.</li>
+          <li><strong>Vermeld je AI-gebruik</strong> waar dat gevraagd wordt (AI disclosure), en presenteer geen AI-werk als volledig eigen werk.</li>
+        </ul>
+        <p class="links">Meer:
+          <a href="https://www.uu.nl/organisatie/ai-beleid/studenten/ai-index" target="_blank" rel="noopener">AI-index</a> ·
+          <a href="https://www.uu.nl/organisatie/ai-beleid/studenten/model-ai-disclosure-statement" target="_blank" rel="noopener">Disclosure statement</a> ·
+          <a href="https://www.uu.nl/organisatie/ai-beleid/studenten/ai-tools-voor-studenten/gebruikscondities-van-ai-tools" target="_blank" rel="noopener">Gebruikscondities</a> ·
+          <a href="https://www.uu.nl/organisatie/ai-beleid/studenten/ai-fraude" target="_blank" rel="noopener">AI-fraude</a>
+        </p>`
+    },
+    eliza:{
+      summary:"AI klinkt overtuigend — maar leer jij er iets van?",
+      html:`<p>Taalmodellen produceren vloeiende, zelfverzekerde tekst. Dat voelt als een goed antwoord, maar het model "begrijpt" je vak niet: het voorspelt waarschijnlijke woorden op basis van patronen. Het kan dingen zelfverzekerd verkeerd hebben (soms "hallucineren" genoemd).</p>
+        <p>Voor je studie is dat verschil belangrijk. Je leert een vaardigheid door zelf met een vraag te worstelen — niet door het antwoord te laten verschijnen. Wie het denkwerk structureel uitbesteedt, levert misschien net werk in, maar bouwt de kennis en het oordeel niet op die later, zonder AI, nodig zijn.</p>
+        <p>AI kan een prima hulpmiddel zijn om te oefenen, te toetsen of vast te lopen te doorbreken. De vraag is steeds: gebruik ik het om beter te leren, of om het leren over te slaan?</p>`
+    }
+  }
+};
 
-  {d:"tolerantie", t:"Ik besteed steeds meer tijd aan AI-gesprekken dan een tijd geleden."},
-  {d:"tolerantie", t:"Korte gesprekken met een AI zijn me steeds minder genoeg."},
-  {d:"tolerantie", t:"Ik heb meer of intensievere AI-interactie nodig om hetzelfde gevoel te krijgen."},
-
-  {d:"ontwenning", t:"Ik word onrustig of geïrriteerd als ik een tijd geen AI kan gebruiken."},
-  {d:"ontwenning", t:"Geen toegang tot mijn AI-app voelt als iets missen."},
-  {d:"ontwenning", t:"Ik check mijn AI-app ook als daar geen directe aanleiding voor is."},
-
-  {d:"conflict", t:"Mijn studie of werk heeft geleden onder de tijd die ik aan AI besteed."},
-  {d:"conflict", t:"Ik ga later slapen of slaap slechter door mijn AI-gebruik."},
-  {d:"conflict", t:"Mensen om me heen hebben opmerkingen gemaakt over hoeveel ik met AI bezig ben."},
-
-  {d:"controle", t:"Ik neem me voor minder AI te gebruiken, maar dat lukt me niet goed."},
-  {d:"controle", t:"Ik gebruik vaker en langer AI dan ik eigenlijk van plan was."},
-  {d:"controle", t:"Ik heb geprobeerd te minderen en ben daarna weer teruggevallen."},
-
-  {d:"antropo", t:"Het voelt soms alsof de AI mij echt begrijpt."},
-  {d:"antropo", t:"Ik heb het gevoel een band of relatie met een AI te hebben."},
-  {d:"antropo", t:"Tijdens een gesprek vergeet ik soms dat ik met een computerprogramma praat."},
-
-  {d:"isolement", t:"Ik kies vaker een AI-gesprek boven contact met vrienden of familie."},
-  {d:"isolement", t:"Ik deel dingen liever met een AI dan met mensen die ik ken."},
-  {d:"isolement", t:"Sinds ik veel AI gebruik, heb ik minder contact met anderen."}
+const OPTIONS=[
+  {v:0,l:"Helemaal oneens"},{v:1,l:"Oneens"},{v:2,l:"Neutraal"},{v:3,l:"Eens"},{v:4,l:"Helemaal eens"}
 ];
 
-const OPTIONS = [
-  {v:0, l:"Helemaal oneens"},
-  {v:1, l:"Oneens"},
-  {v:2, l:"Neutraal"},
-  {v:3, l:"Eens"},
-  {v:4, l:"Helemaal eens"}
-];
+let mode=null, bank=null, questions=[], answers=[], idx=0;
+const $=id=>document.getElementById(id);
 
-let answers = new Array(QUESTIONS.length).fill(null);
-let idx = 0;
-
-const $ = id => document.getElementById(id);
-
-function start(){
+function start(m){
+  mode=m; bank=BANKS[m]; questions=bank.questions;
+  answers=new Array(questions.length).fill(null); idx=0;
+  $("qmode").textContent=bank.pill;
   $("screen-intro").classList.add("hidden");
   $("screen-quiz").classList.remove("hidden");
-  idx = 0;
   render();
 }
 
 function render(){
-  const q = QUESTIONS[idx];
-  $("qdim").textContent = DIMS[q.d].label;
-  $("qtext").textContent = q.t;
-
-  const scale = $("scale");
-  scale.innerHTML = "";
+  const q=questions[idx];
+  $("qdim").textContent=DIMS[q.d].label;
+  $("qtext").textContent=q.t;
+  const scale=$("scale"); scale.innerHTML="";
   OPTIONS.forEach(o=>{
-    const lab = document.createElement("label");
-    lab.className = "opt" + (answers[idx]===o.v ? " selected" : "");
-    lab.innerHTML = `<input type="radio" name="q" value="${o.v}" ${answers[idx]===o.v?"checked":""}> <span>${o.l}</span>`;
-    lab.querySelector("input").addEventListener("change", ()=>{
-      answers[idx] = o.v;
+    const lab=document.createElement("label");
+    lab.className="opt"+(answers[idx]===o.v?" selected":"");
+    lab.innerHTML=`<input type="radio" name="q" value="${o.v}" ${answers[idx]===o.v?"checked":""}> <span>${o.l}</span>`;
+    lab.querySelector("input").addEventListener("change",()=>{
+      answers[idx]=o.v;
       document.querySelectorAll(".opt").forEach(e=>e.classList.remove("selected"));
       lab.classList.add("selected");
-      $("nextBtn").disabled = false;
+      $("nextBtn").disabled=false;
     });
     scale.appendChild(lab);
   });
-
-  const pct = Math.round((idx)/QUESTIONS.length*100);
-  $("pfill").style.width = pct + "%";
-  $("plabel").textContent = `Vraag ${idx+1} van ${QUESTIONS.length}`;
-  $("prevBtn").disabled = idx===0;
-  $("nextBtn").disabled = answers[idx]===null;
-  $("nextBtn").textContent = idx===QUESTIONS.length-1 ? "Bekijk reflectie" : "Volgende";
+  $("pfill").style.width=Math.round(idx/questions.length*100)+"%";
+  $("plabel").textContent=`Vraag ${idx+1} van ${questions.length}`;
+  $("prevBtn").disabled=idx===0;
+  $("nextBtn").disabled=answers[idx]===null;
+  $("nextBtn").textContent=idx===questions.length-1?"Bekijk reflectie":"Volgende";
 }
 
 function next(){
-  if(answers[idx]===null) return;
-  if(idx < QUESTIONS.length-1){ idx++; render(); }
-  else showResult();
+  if(answers[idx]===null)return;
+  if(idx<questions.length-1){idx++;render();} else showResult();
 }
-function prev(){ if(idx>0){ idx--; render(); } }
+function prev(){ if(idx>0){idx--;render();} }
 
 function showResult(){
   $("screen-quiz").classList.add("hidden");
   $("screen-result").classList.remove("hidden");
+  $("rmode").textContent=bank.pill;
 
-  // per-dimensie scores
-  const dimSum = {}, dimCount = {};
-  Object.keys(DIMS).forEach(d=>{dimSum[d]=0;dimCount[d]=0;});
-  QUESTIONS.forEach((q,i)=>{ dimSum[q.d]+=answers[i]; dimCount[q.d]++; });
+  const dimSum={},dimCount={},dimPct={};
+  questions.forEach(q=>{dimSum[q.d]=0;dimCount[q.d]=0;});
+  questions.forEach((q,i)=>{dimSum[q.d]+=answers[i];dimCount[q.d]++;});
 
-  let total = answers.reduce((a,b)=>a+b,0);
-  const overallPct = Math.round(total/(QUESTIONS.length*4)*100);
+  const total=answers.reduce((a,b)=>a+b,0);
+  const overallPct=Math.round(total/(questions.length*4)*100);
 
-  // dimensiebalken
-  const bars = $("dimbars");
-  bars.innerHTML = "";
-  let dimMax = 0;
-  Object.keys(DIMS).forEach(d=>{
-    const p = Math.round(dimSum[d]/(dimCount[d]*4)*100);
-    if(p>dimMax) dimMax=p;
-    const row = document.createElement("div");
+  const bars=$("dimbars"); bars.innerHTML=""; let dimMax=0;
+  Object.keys(dimSum).forEach(d=>{
+    const p=Math.round(dimSum[d]/(dimCount[d]*4)*100);
+    dimPct[d]=p;
+    if(p>dimMax)dimMax=p;
+    const row=document.createElement("div");
     row.className="dimrow";
-    row.innerHTML = `<div class="lbl"><span>${DIMS[d].label}</span><span>${p}%</span></div>
+    row.innerHTML=`<div class="lbl"><span>${DIMS[d].label}</span><span>${p}%</span></div>
       <div class="bar"><span style="width:${p}%;background:${DIMS[d].color}"></span></div>`;
     bars.appendChild(row);
   });
 
-  // band
-  const band = $("band");
-  band.className = "result-band";
-  let title, text;
-  if(overallPct <= 33){
-    band.classList.add("band-low");
-    title = "Bewust gebruik";
-    text = "AI lijkt vooralsnog een hulpmiddel in je leven, niet iets dat andere dingen verdringt. Mooi — blijf bewust van het verschil tussen synthetisch en echt.";
-  } else if(overallPct <= 60){
-    band.classList.add("band-mid");
-    title = "Iets om op te letten";
-    text = "Op een aantal punten neemt AI behoorlijk wat ruimte in. Geen reden tot zorg, wel een goed moment om bewust te kijken waar het je helpt en waar het echt contact of rust vervangt.";
-  } else {
-    band.classList.add("band-high");
-    title = "Reflectie aanbevolen";
-    text = "AI lijkt een grote rol te spelen, mogelijk ten koste van slaap, studie of contact met mensen. Dit is geen oordeel en geen diagnose — wel iets om serieus te nemen en met iemand te bespreken.";
-  }
-  $("bandTitle").textContent = title;
-  $("bandText").textContent = text;
+  const th=bank.thresholds;
+  const band=$("band"); band.className="result-band";
+  let b;
+  if(overallPct<=th.low){band.classList.add("band-low");b=bank.bands.low;}
+  else if(overallPct<=th.mid){band.classList.add("band-mid");b=bank.bands.mid;}
+  else {band.classList.add("band-high");b=bank.bands.high;}
+  $("bandTitle").textContent=b.title;
+  $("bandText").textContent=b.text;
 
-  // ondersteuning tonen bij hoge totaal- of deelscore
-  if(overallPct > 60 || dimMax >= 75){
+  // policy-infoblok (alleen studie, altijd tonen)
+  if(bank.policy){
+    $("policy").classList.remove("hidden");
+    $("policy").innerHTML=`<h3>${bank.policy.title}</h3>${bank.policy.html}`;
+  } else {
+    $("policy").classList.add("hidden");
+  }
+
+  // ondersteuning tonen bij zorgsignaal; voor studie ook bij beleids-/integriteitssignaal
+  let showSupport = overallPct>th.mid || dimMax>=75;
+  if(mode==="study" && ((dimPct.beleid||0)>=50 || (dimPct.transparantie||0)>=50)) showSupport=true;
+  if(showSupport){
     $("support").classList.remove("hidden");
+    $("supportTitle").textContent=bank.support.title;
+    $("supportBody").innerHTML=bank.support.html;
   } else {
     $("support").classList.add("hidden");
   }
 
-  window.scrollTo({top:0, behavior:"smooth"});
+  $("eliza").innerHTML=`<summary>${bank.eliza.summary}</summary><div class="body">${bank.eliza.html}</div>`;
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function restart(){
-  answers = new Array(QUESTIONS.length).fill(null);
-  idx = 0;
   $("screen-result").classList.add("hidden");
   $("screen-intro").classList.remove("hidden");
-  window.scrollTo({top:0, behavior:"smooth"});
+  mode=null;
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 </script>
 </body>
